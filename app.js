@@ -1,18 +1,17 @@
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const HOME=['trang-chu','luc-luong','phan-thuong','doc-bai','hoi-dap','tac-gia'];
+const HOME=['trang-chu','luc-luong','phan-thuong','doc-bai','hoi-dap'];if(location.hash=='#tac-gia')location.replace('tac-gia.html');
 const MOC=[['1948','Nghị định số 463/NĐ-NV đặt chức danh Thanh tra Công an, mốc tiền thân','c1-1'],['1967','Thành lập Ban Thanh tra Bộ Công an ngày 28/5','c1-2'],['1976','Chỉ thị số 23/CT-BNV tăng cường thanh tra, giải quyết khiếu tố','c1-3'],['1983','Quy định chức năng Ban Thanh tra ở Công an địa phương','c1-3'],['1989','Ban Thanh tra chuyển sang trực thuộc Bộ trưởng','c1-3'],['2006','Nghị định số 63/2006/NĐ-CP về Thanh tra CAND','c1-4'],['2014','Nghị định số 41/2014/NĐ-CP','c1-4'],['2021','Nghị định số 25/2021/NĐ-CP sửa đổi, bổ sung','c1-4'],['2025','Luật Thanh tra mới, Nghị định số 273/2025/NĐ-CP và danh hiệu Anh hùng LLVTND','c1-5'],['2027','Kỷ niệm 60 năm Ngày truyền thống, 28/5/2027','c1-8']];
 const HC=[[1222,'Quân công hạng Ba','1985'],[1227,'Quân công hạng Nhì','1995, 2022'],[1232,'Quân công hạng Nhất','1997, 2012'],[1237,'Độc lập hạng Ba','2002'],[1243,'Hồ Chí Minh','2007'],[1248,'Bảo vệ Tổ quốc hạng Nhất','2017'],[1253,'Lao động hạng Ba','2020'],[1258,'Bảo vệ Tổ quốc hạng Nhì','2022']];
 const hcH=HC.map(([i,t,n])=>`<div><img src="img/f${i}.webp" alt="">Huân chương ${t}<b>${n}</b></div>`).join('');
 const CAU={c0:['Mở đầu'],c1:['Dấu mốc và giá trị truyền thống','f1516'],c2:['Căn cứ, thẩm quyền và niềm tin','f1665'],c3:['Kiến nghị từ vị trí người học viên','f2788'],c4:['Kết thúc']};
-$('moc').innerHTML='<i class="truc" aria-hidden="true"></i>'+MOC.map(([n,t,h])=>`<li class="ke"><a href="#${h}"><b>${n}</b>${t}</a></li>`).join('');
+$('moc').innerHTML='<i class="truc" aria-hidden="true"></i>'+[...MOC].reverse().map(([n,t,h])=>`<li class="ke"><a href="#${h}"><b>${n}</b>${t}</a></li>`).join('');
 const doc=matchMedia('(max-width:600px)').matches,anhYT=i=>`https://i.ytimg.com/vi/${i}/hqdefault.jpg`;
 $('phim').innerHTML=((window.CAU_HINH||{}).phimLucLuong||[]).map(p=>{const tep=/\.(mp4|webm)$/i.test(p.ma),d=tep&&doc&&p.maDoc,m=d?p.maDoc:p.ma;
  return `<figure class="${tep?'chinh':''}"><div class="video${d?' doc':''}">${tep?`<video controls playsinline preload="none" poster="${esc(m.replace(/\.\w+$/,'.webp'))}" src="${esc(m)}"></video>`:`<button type="button" class="yt" data-ma="${esc(p.ma)}" aria-label="Phát video: ${esc(p.ten)}"><img src="${anhYT(encodeURIComponent(p.ma))}" alt="" loading="lazy"></button>`}</div><figcaption><b>${esc(p.ten)}</b>${esc(p.nguon)}${tep?'':` · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(p.ma)}" target="_blank" rel="noopener">Xem trên YouTube</a>`}</figcaption></figure>`}).join('');
 $('phim').onclick=e=>{const b=e.target.closest('.yt');if(b)b.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.ma)}?autoplay=1" title="Video YouTube" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`};
 new IntersectionObserver(e=>$('top').classList.toggle('an-logo',e.at(-1).isIntersecting),{rootMargin:'-40px 0px 0px'}).observe($('cq'));
 $('hc').innerHTML=hcH;
-$('tg').innerHTML=tacGia();
 for(const v of document.querySelectorAll('.video')){const id=(window.CAU_HINH||{})[v.dataset.v];if(!id)continue;v.hidden=false;v.classList.remove('san');
  v.innerHTML=/\.(mp4|webm)$/i.test(id)?`<video controls preload="metadata" src="${esc(id)}"></video>`:`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="Video giới thiệu" allowfullscreen loading="lazy"></iframe>`}
 const S=MUC_LUC,by=Object.fromEntries(S.map(s=>[s.id,s]));
@@ -36,7 +35,7 @@ function show(A,s,b){let pg=0;const pm=p=>p!=pg?(pg=p,`<span class="tg0">Trang $
  const e=b!=null&&$(`${s.id}--${b}`);if(e){e.classList.add('nhay');e.scrollIntoView({block:'center',behavior:'instant'})}else scrollTo({top:0,behavior:'instant'})}
 async function route(){const [id,b]=(location.hash.slice(1)||'trang-chu').split('--'),s=by[id];$('ml').classList.remove('mo');
  $('home').hidden=!!s;$('doc').hidden=!s;
- for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',a.hash==(s?'#doc-bai':'#'+id));
+ for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',!a.pathname.endsWith('.html')&&a.hash==(s?'#doc-bai':'#'+id));
  if(s){$('bai').innerHTML='<p>Đang tải nội dung…</p>';try{show(await load(),s,b)}catch{$('bai').innerHTML='<p>Không tải được nội dung. Kiểm tra kết nối mạng rồi mở lại mục này.</p>'}}
  else if(id=='trang-chu')scrollTo({top:0,behavior:'instant'});else $(id)?.scrollIntoView({behavior:'instant'})}
 addEventListener('hashchange',route);
@@ -55,7 +54,7 @@ function index(ds){const df={},D=ds.map(d=>{const f={},t=tok(d);for(const x of t
  const idf=x=>Math.log(1+(D.length-(df[x]||0)+.5)/((df[x]||0)+.5))*(/^\d{4}$/.test(x)?2.5:x.includes('_')?1.4:1);
  return q=>{const Q=[...new Set(tok(q))],max=Q.reduce((a,x)=>a+idf(x),0)||1;return D.map((d,i)=>({i,s:Q.reduce((a,x)=>{const f=d.f[x]||0;return a+idf(x)*f*2.2/(f+1.2*(.4+.6*d.n/av))},0),c:Q.reduce((a,x)=>a+(d.f[x]?idf(x):0),0)/max})).sort((a,b)=>b.s-a.s)}}
 const H=HOI_DAP,hq=index(H.map(h=>h.q+' '+h.q+' '+h.k));let P,pq;
-const link=(s,p,b)=>`<a href="#${s}${b!=null?'--'+b:''}">${s=='tac-gia'?'Xem nhóm tác giả':`Đọc tại trang ${p}`}</a>`;
+const link=(s,p,b)=>`<a href="${s=='tac-gia'?'tac-gia.html':'#'+s}${b!=null?'--'+b:''}">${s=='tac-gia'?'Xem nhóm tác giả':`Đọc tại trang ${p}`}</a>`;
 async function hoi(q){q=q.trim();if(!q)return;const K=$('kq');K.innerHTML=`<h3></h3><p>Đang tra cứu…</p>`;K.firstChild.textContent=q;
  let A;try{A=await load()}catch{K.lastChild.textContent='Không tải được nội dung bài viết. Kiểm tra kết nối mạng rồi hỏi lại.';return}
  if(!P){P=[];for(const s of S){let h='';(A.secs[s.id]||[]).forEach((k,b)=>{if(k.t=='h3')h=k.x;if(k.t=='p')P.push({s:s.id,b,p:k.p,x:k.x,h})})}pq=index(P.map(p=>p.h+' '+p.x))}
