@@ -294,3 +294,9 @@ nav .menu a{flex-direction:row;gap:12px;font-size:16px;padding:14px 18px}nav .me
 .hang .ve{display:none}
 @media(max-height:500px) and (orientation:landscape){.hang .ve{display:grid;place-items:center;order:-1;padding:8px}}
 @media(max-width:860px){#onhac{width:min(230px,64vw)}#onhac iframe{height:200px}#onhac .bai0 button{font-size:0;line-height:0;padding:9px 12px}#onhac .bai0 b{font-size:13px;line-height:1.35}#onhac .tat{min-height:40px;padding:6px}}
+/* Đợt 8: canh đều hai lề mọi đoạn văn, cả máy tính và điện thoại */
+.loi p,.dan,.lo>div>p:last-child,.kq .tl,.kq .tr,article p:not(.cau):not(.q),.refs p,.chay p:not(.q),.chay .tk,.the p:not(.ng):not(.s0):not(.d0),.gt,.vaothi p,.moi span,.phim figcaption,.moc a,.bieu p,.ct,footer p,article figcaption,.chay figcaption{text-align:justify!important;text-wrap:wrap!important;hyphens:none}
+.refs p,.kq .tr,.chay .tk{overflow-wrap:anywhere}.kq .tr a,.refs a,.phim figcaption b,.moi b,.moc b{text-align:left!important}
+.vaothi p,.ct,footer p,.chay figcaption{text-align-last:center}
+@media(min-width:861px){.dan{max-width:none}}
+.nho{text-align:justify!important;text-align-last:center}.refs a,.chay .tk a,.loi a{white-space:nowrap}
