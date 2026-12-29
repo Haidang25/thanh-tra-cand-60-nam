@@ -291,3 +291,6 @@ nav .menu a{flex-direction:row;gap:12px;font-size:16px;padding:14px 18px}nav .me
 .b0 .tn{padding:0}.dm i{flex:none}.ten{opacity:.55}
 @media(max-width:860px){#nhac{width:38px;height:38px;top:13px}#top.an-logo #nhac{top:4px;width:36px;height:36px}.vaothi dl{gap:10px;justify-content:space-around}.vaothi dd{font-size:14px;white-space:nowrap}nav a,nav .them{letter-spacing:-.01em}}
 @media(max-width:380px){nav a,nav .them{font-size:11px!important}nav .menu a{font-size:16px!important}}
+.hang .ve{display:none}
+@media(max-height:500px) and (orientation:landscape){.hang .ve{display:grid;place-items:center;order:-1;padding:8px}}
+@media(max-width:860px){#onhac{width:min(230px,64vw)}#onhac iframe{height:200px}#onhac .bai0 button{font-size:0;line-height:0;padding:9px 12px}#onhac .bai0 b{font-size:13px;line-height:1.35}#onhac .tat{min-height:40px;padding:6px}}
