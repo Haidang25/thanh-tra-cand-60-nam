@@ -20,7 +20,7 @@ const CANH_LL=[
 const it=matchMedia('(prefers-reduced-motion:reduce)');
 function san(el,canh,ms){
  if(!el||!el.classList.contains('san'))return null;
- el.innerHTML=`<div class="hat">${'<i></i>'.repeat(12)}</div><div class="man">${canh.map(c=>`<div class="canh">${c}</div>`).join('')}</div><div class="dk"><button type="button" class="dung"></button>${canh.map((_,i)=>`<button type="button" class="vach" aria-label="Cảnh ${i+1} trên ${canh.length}"><i></i></button>`).join('')}</div>`;
+ el.innerHTML=`<div class="hat">${'<i></i>'.repeat(12)}</div><div class="man">${canh.map(c=>`<div class="canh">${c}</div>`).join('')}</div><button type="button" class="mt truoc" aria-label="Cảnh trước"></button><button type="button" class="mt sau" aria-label="Cảnh sau"></button><div class="dk"><button type="button" class="dung"></button>${canh.map((_,i)=>`<button type="button" class="vach" aria-label="Cảnh ${i+1} trên ${canh.length}"><i></i></button>`).join('')}</div>`;
  el.style.setProperty('--ms',ms+'ms');
  const C=[...el.querySelectorAll('.canh')],V=[...el.querySelectorAll('.vach')],D=el.querySelector('.dung');
  let n=0,chay=!it.matches,thay=false,hen,con=ms,luc=0;
@@ -31,28 +31,29 @@ function san(el,canh,ms){
   C.forEach((c,k)=>{c.classList.toggle('on',k==n);c.inert=k!=n});
   V.forEach((v,k)=>{v.classList.remove('on');v.classList.toggle('qua',k<n);k==n&&v.setAttribute('aria-current','true')||v.removeAttribute('aria-current')});void V[n].offsetWidth;V[n].classList.add('on');den()};
  const nut=()=>{D.setAttribute('aria-label',chay?'Tạm dừng trình chiếu':'Phát trình chiếu');D.classList.toggle('phat',!chay)};
+ el.querySelector('.truoc').onclick=()=>toi(n-1);el.querySelector('.sau').onclick=()=>toi(n+1);
  D.onclick=()=>{giu();chay=!chay;nut();den()};V.forEach((v,i)=>v.onclick=()=>toi(i));
- let x0=null;el.addEventListener('pointerdown',e=>x0=e.clientX);el.addEventListener('pointerup',e=>{const d=e.clientX-x0;if(x0!=null&&Math.abs(d)>45)toi(n+(d<0?1:-1));x0=null});
+ let x0=null;el.addEventListener('pointerdown',e=>x0=e.target.closest('button')?null:e.clientX);el.addEventListener('pointerup',e=>{const d=e.clientX-x0;if(x0!=null&&Math.abs(d)>45)toi(n+(d<0?1:-1));x0=null});
  new IntersectionObserver(e=>{giu();thay=e.at(-1).isIntersecting;den()},{threshold:.25}).observe(el);
  document.addEventListener('visibilitychange',()=>{giu();den()});
  nut();toi(0);return toi}
 function hien(el){ // chạy hiệu ứng một lần khi phần tử vào khung nhìn
  if(!el||it.matches)return;el.classList.add('doi');
  const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();el.classList.add('vao')}},{threshold:.15});o.observe(el)}
-function luot(tg){ // nhóm tác giả: ảnh và lời trượt vào từ hai bên khi cuộn xuống
+function luot(tg){ // nhóm tác giả và các dấu mốc: nội dung trượt vào từ hai bên khi cuộn xuống
  if(!tg||it.matches)return;tg.classList.add('luot');
  const o=new IntersectionObserver(e=>e.forEach(x=>{
   if(x.isIntersecting)x.target.classList.add('vao');
   else if(x.boundingClientRect.top>innerHeight*.8)x.target.classList.remove('vao')}),{rootMargin:'0px 0px -14% 0px',threshold:.12});
  tg.querySelectorAll('.ke').forEach(e=>o.observe(e));
- const R=[...tg.children];let cho=0;
- const ve=()=>{cho=0;const H=innerHeight;for(const r of R){const b=r.getBoundingClientRect();if(b.bottom>-80&&b.top<H+80)r.style.setProperty('--p',Math.max(-1,Math.min(1,(b.top+b.height/2-H/2)/H)).toFixed(3))}};
+ const R=tg.id=='moc'?[]:[...tg.children],T=tg.querySelector('.truc');let cho=0;
+ const ve=()=>{cho=0;const H=innerHeight;if(T){const b=tg.getBoundingClientRect();T.style.setProperty('--d',Math.max(0,Math.min(1,(H*.72-b.top)/b.height)).toFixed(3))}for(const r of R){const b=r.getBoundingClientRect();if(b.bottom>-80&&b.top<H+80)r.style.setProperty('--p',Math.max(-1,Math.min(1,(b.top+b.height/2-H/2)/H)).toFixed(3))}};
  const goi=()=>{cho||=requestAnimationFrame(ve)};
  addEventListener('scroll',goi,{passive:true});addEventListener('resize',goi);ve()}
 function hoatCanh(){
  san(document.getElementById('san-ll'),CANH_LL,5200);
- document.querySelectorAll('#moc a,#hc>div').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));
+ document.querySelectorAll('#hc>div').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].indexOf(e)));
  luot(document.getElementById('tg'));
  hien(document.getElementById('hc'));
- hien(document.getElementById('moc'));
+ luot(document.getElementById('moc'));
  document.querySelectorAll('.rong .loi').forEach(e=>hien(e))}

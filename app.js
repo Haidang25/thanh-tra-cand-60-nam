@@ -5,7 +5,12 @@ const MOC=[['1948','Nghị định số 463/NĐ-NV đặt chức danh Thanh tra 
 const HC=[[1222,'Quân công hạng Ba','1985'],[1227,'Quân công hạng Nhì','1995, 2022'],[1232,'Quân công hạng Nhất','1997, 2012'],[1237,'Độc lập hạng Ba','2002'],[1243,'Hồ Chí Minh','2007'],[1248,'Bảo vệ Tổ quốc hạng Nhất','2017'],[1253,'Lao động hạng Ba','2020'],[1258,'Bảo vệ Tổ quốc hạng Nhì','2022']];
 const hcH=HC.map(([i,t,n])=>`<div><img src="img/f${i}.webp" alt="">Huân chương ${t}<b>${n}</b></div>`).join('');
 const CAU={c0:['Mở đầu'],c1:['Dấu mốc và giá trị truyền thống','f1516'],c2:['Căn cứ, thẩm quyền và niềm tin','f1665'],c3:['Kiến nghị từ vị trí người học viên','f2788'],c4:['Kết thúc']};
-$('moc').innerHTML=MOC.map(([n,t,h])=>`<a href="#${h}"><b>${n}</b>${t}</a>`).join('');
+$('moc').innerHTML='<i class="truc" aria-hidden="true"></i>'+MOC.map(([n,t,h])=>`<li class="ke"><a href="#${h}"><b>${n}</b>${t}</a></li>`).join('');
+const doc=matchMedia('(max-width:600px)').matches,anhYT=i=>`https://i.ytimg.com/vi/${i}/hqdefault.jpg`;
+$('phim').innerHTML=((window.CAU_HINH||{}).phimLucLuong||[]).map(p=>{const tep=/\.(mp4|webm)$/i.test(p.ma),d=tep&&doc&&p.maDoc,m=d?p.maDoc:p.ma;
+ return `<figure class="${tep?'chinh':''}"><div class="video${d?' doc':''}">${tep?`<video controls playsinline preload="none" poster="${esc(m.replace(/\.\w+$/,'.webp'))}" src="${esc(m)}"></video>`:`<button type="button" class="yt" data-ma="${esc(p.ma)}" aria-label="Phát video: ${esc(p.ten)}"><img src="${anhYT(encodeURIComponent(p.ma))}" alt="" loading="lazy"></button>`}</div><figcaption><b>${esc(p.ten)}</b>${esc(p.nguon)}${tep?'':` · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(p.ma)}" target="_blank" rel="noopener">Xem trên YouTube</a>`}</figcaption></figure>`}).join('');
+$('phim').onclick=e=>{const b=e.target.closest('.yt');if(b)b.outerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.ma)}?autoplay=1" title="Video YouTube" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>`};
+new IntersectionObserver(e=>$('top').classList.toggle('an-logo',e.at(-1).isIntersecting),{rootMargin:'-40px 0px 0px'}).observe($('cq'));
 $('hc').innerHTML=hcH;
 $('tg').innerHTML=tacGia();
 for(const v of document.querySelectorAll('.video')){const id=(window.CAU_HINH||{})[v.dataset.v];if(!id)continue;v.hidden=false;v.classList.remove('san');
