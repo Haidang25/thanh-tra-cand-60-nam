@@ -7,8 +7,8 @@ let de,vt,che,het,dh;
 const nguon=q=>`<p class="ng"><a href="san-pham.html#tr-${q.p}">Xem trang ${q.p} trong sách</a><a href="./#${q.s}">Đọc mục liên quan</a></p>`;
 const dongHo=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;
 function dau(){clearInterval(dh);const d=tot();G.innerHTML=`<p class="dan">Câu hỏi được soạn từ nội dung bài dự thi. Mỗi đáp án đều có giải thích và số trang để tra lại.</p>
-<div class="chon"><button type="button" data-c="thi"><b>Thi thử</b><span>${SO} câu ngẫu nhiên trong ${PHUT} phút. Chấm điểm và xem đáp án khi nộp bài.</span><i>Bắt đầu thi</i></button>
-<button type="button" data-c="luyen"><b>Luyện tập</b><span>Đủ ${T.length} câu, không giới hạn thời gian. Biết đúng sai ngay sau khi chọn.</span><i>Bắt đầu luyện tập</i></button></div>
+<div class="chon"><button type="button" data-c="thi"><b>Thi thử</b><span>${SO} câu trong ${PHUT} phút. Chấm điểm và xem đáp án khi nộp bài.</span><i>Bắt đầu thi</i></button>
+<button type="button" data-c="luyen"><b>Luyện tập</b><span>${T.length} câu, không giới hạn thời gian. Biết đúng sai ngay sau khi chọn.</span><i>Bắt đầu luyện tập</i></button></div>
 ${d?`<p class="kl">Kết quả thi thử cao nhất trên máy này: <b>${d}/${SO}</b></p>`:''}`}
 function batDau(c){che=c;vt=0;de=tron(T).slice(0,c=='thi'?SO:T.length).map(q=>({q,d:tron([0,1,2,3]),c:null}));
  clearInterval(dh);if(c=='thi'){het=Date.now()+PHUT*6e4;dh=setInterval(()=>{const s=Math.max(0,Math.round((het-Date.now())/1000)),e=G.querySelector('.gio');if(e){e.textContent=dongHo(s);e.classList.toggle('gap',s<60)}if(!s)nop()},500)}

@@ -228,3 +228,14 @@ nav .menu a{flex-direction:row;gap:12px;font-size:16px;padding:14px 18px}nav .me
 @media(max-width:380px){.hang button{width:42px}#so{width:70px}.hang a{padding-inline:2px}}
 @media(min-width:560px) and (max-width:860px){.hero{background-image:linear-gradient(#8b0003 0,#8b0003 calc(100% - 35vw),#8b000300 calc(100% - 22vw)),url(img/lua.webp)}}
 @media(max-width:860px){.cq span{font-size:min(3.65vw,1.12em)!important}.cq{font-size:1em}}
+/* Đợt 6: sách rộng hết khung, cuộn dọc để đọc */
+.san-khau{display:block}.cs{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;display:flex;outline-offset:-4px;scrollbar-color:var(--vang) #4d0002}.cs.dong1{overflow:hidden;cursor:pointer}
+.dat{flex:none;margin:auto;filter:none;transform-origin:75% 50%;box-shadow:0 10px 34px #1c0000aa}.dat.bia1{transform:translateX(-25%) scale(var(--thu,1));pointer-events:none;box-shadow:none}.cs.dong1 .dat{margin-block:auto;align-self:center}
+.dkh{display:flex;align-items:center;gap:6px 14px;padding-block:4px}.hang{display:contents}#mucl,#den{order:-1}.dkh #keo{flex:1;min-width:0}.dkh button svg{flex:none}.hang button.on{background:#fff3}.mls{bottom:64px}
+#ngang{display:none}.nhan{position:absolute;z-index:50;left:50%;bottom:120px;translate:-50% 0;width:max-content;max-width:88%;margin:0;padding:12px 18px;border-radius:8px;border:1.5px solid var(--vang);background:#2f0001;color:#fff;font-weight:600;text-align:center}
+@media(max-width:860px){.dkh{flex-wrap:wrap;justify-content:space-between;gap:0 4px}.dkh #keo{flex:1 0 100%;order:-2}.mls{bottom:92px}}
+@media(max-width:860px) and (orientation:portrait){.hang #ngang{display:flex;align-items:center;gap:6px;width:auto;padding:0 8px;color:var(--vang2);font:600 14px Montserrat,sans-serif}#full,#vua,.hang a{display:none}}
+/* Điện thoại xoay ngang: dành hết màn hình cho trang sách */
+@media(max-height:500px) and (orientation:landscape){.t-san-pham #top{display:none}#sach{height:100svh}.dkh{flex-wrap:nowrap;padding-block:0}.dkh #keo{flex:1;order:0}.mls{bottom:52px;max-height:80vh}}
+.dat{transform-origin:75% 0}.cs.dong1 .dat{align-self:flex-start;margin-block:12px 0}
+.cs,.cs *{touch-action:pan-y pinch-zoom!important}
