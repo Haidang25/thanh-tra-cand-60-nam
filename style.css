@@ -173,4 +173,4 @@ article .hc{margin:1.5em 0 2em}
 .loi p,.dan,.lo p:last-child,.kq .tl,.kq .tr,article p:not(.cau):not(.q){text-align:justify;text-wrap:wrap;hyphens:none}.refs p,.kq .tr a{text-align:left!important}
 .lo .lop{font-size:min(3.35vw,14px);white-space:nowrap}
 .phim figure:only-child{grid-template-columns:minmax(0,1fr);gap:12px}.phim figure:only-child figcaption{font-size:15px}.phim figure:only-child figcaption b{font-size:21px;margin-bottom:4px;text-wrap:wrap}}
-@media(min-width:861px){.hero{background-image:linear-gradient(#8b0003 0,#8b0003 66%,#8b000300 98%),url(img/lua.webp)}}.td{text-shadow:0 1px 6px #4d0002}
+@media(min-width:861px){.hero{background:linear-gradient(#8b0003 0,#8b0003 calc(100% - 34vw),#8b000300 calc(100% - 25vw)),radial-gradient(ellipse 34% 62% at 52% 42%,#8b0003 62%,#8b000300),url(img/lua.webp) bottom/100% auto no-repeat #7e0102}}.td{text-shadow:0 1px 6px #4d0002}
