@@ -4,21 +4,21 @@ const HOME=['trang-chu','luc-luong','phan-thuong','doc-bai','hoi-dap','tac-gia']
 const MOC=[['1948','Nghị định số 463/NĐ-NV đặt chức danh Thanh tra Công an, mốc tiền thân','c1-1'],['1967','Thành lập Ban Thanh tra Bộ Công an ngày 28/5','c1-2'],['1976','Chỉ thị số 23/CT-BNV tăng cường thanh tra, giải quyết khiếu tố','c1-3'],['1983','Quy định chức năng Ban Thanh tra ở Công an địa phương','c1-3'],['1989','Ban Thanh tra chuyển sang trực thuộc Bộ trưởng','c1-3'],['2006','Nghị định số 63/2006/NĐ-CP về Thanh tra CAND','c1-4'],['2014','Nghị định số 41/2014/NĐ-CP','c1-4'],['2021','Nghị định số 25/2021/NĐ-CP sửa đổi, bổ sung','c1-4'],['2025','Luật Thanh tra mới, Nghị định số 273/2025/NĐ-CP và danh hiệu Anh hùng LLVTND','c1-5'],['2027','Kỷ niệm 60 năm Ngày truyền thống, 28/5/2027','c1-8']];
 const HC=[[1222,'Quân công hạng Ba','1985'],[1227,'Quân công hạng Nhì','1995, 2022'],[1232,'Quân công hạng Nhất','1997, 2012'],[1237,'Độc lập hạng Ba','2002'],[1243,'Hồ Chí Minh','2007'],[1248,'Bảo vệ Tổ quốc hạng Nhất','2017'],[1253,'Lao động hạng Ba','2020'],[1258,'Bảo vệ Tổ quốc hạng Nhì','2022']];
 const hcH=HC.map(([i,t,n])=>`<div><img src="img/f${i}.webp" alt="">Huân chương ${t}<b>${n}</b></div>`).join('');
-const CAU={c0:['','Mở đầu'],c1:['Câu 1','Dấu mốc và giá trị truyền thống','f1516'],c2:['Câu 2','Căn cứ, thẩm quyền và niềm tin','f1665'],c3:['Câu 3','Kiến nghị từ vị trí người học viên','f2788'],c4:['','Kết thúc']};
+const CAU={c0:['Mở đầu'],c1:['Dấu mốc và giá trị truyền thống','f1516'],c2:['Căn cứ, thẩm quyền và niềm tin','f1665'],c3:['Kiến nghị từ vị trí người học viên','f2788'],c4:['Kết thúc']};
 $('moc').innerHTML=MOC.map(([n,t,h])=>`<a href="#${h}"><b>${n}</b>${t}</a>`).join('');
 $('hc').innerHTML=hcH;
-$('tg').innerHTML=TV.map(([f,n],i)=>`<button type="button" data-i="${i+1}" aria-label="Xem giới thiệu ${n}"><span><img src="img/tg-${f}.webp" alt="Chân dung ${n}"></span><b>${n}</b>Lớp B2VB2K4</button>`).join('');
-for(const v of document.querySelectorAll('.video')){const id=(window.CAU_HINH||{})[v.dataset.v];if(!id)continue;v.classList.remove('san');
+$('tg').innerHTML=tacGia();
+for(const v of document.querySelectorAll('.video')){const id=(window.CAU_HINH||{})[v.dataset.v];if(!id)continue;v.hidden=false;v.classList.remove('san');
  v.innerHTML=/\.(mp4|webm)$/i.test(id)?`<video controls preload="metadata" src="${esc(id)}"></video>`:`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="Video giới thiệu" allowfullscreen loading="lazy"></iframe>`}
 const S=MUC_LUC,by=Object.fromEntries(S.map(s=>[s.id,s]));
 const li=s=>`<li><a href="#${s.id}"><i>${s.n||''}</i><span>${esc(s.title)}</span><small>tr. ${s.p}</small></a></li>`;
-$('ba').innerHTML=['c1','c2','c3'].map(c=>`<section><header><img src="img/${CAU[c][2]}.webp" alt="" loading="lazy"><div><b>${CAU[c][0]}</b><h3>${CAU[c][1]}</h3></div></header><ol>${S.filter(s=>s.ch==c).map(li).join('')}</ol></section>`).join('');
-$('ml').innerHTML=Object.keys(CAU).map(c=>`<b>${CAU[c][0]?CAU[c][0]+'. ':''}${CAU[c][1]}</b>${S.filter(s=>s.ch==c).map(s=>`<a href="#${s.id}">${s.n?s.n+'. ':''}${esc(s.title)}</a>`).join('')}`).join('');
+$('ba').innerHTML=['c1','c2','c3'].map(c=>`<section><header><img src="img/${CAU[c][1]}.webp" alt="" loading="lazy"><div><h3>${CAU[c][0]}</h3></div></header><ol>${S.filter(s=>s.ch==c).map(li).join('')}</ol></section>`).join('');
+$('ml').innerHTML=Object.keys(CAU).map(c=>`<b>${CAU[c][0]}</b>${S.filter(s=>s.ch==c).map(s=>`<a href="#${s.id}">${s.n?s.n+'. ':''}${esc(s.title)}</a>`).join('')}`).join('');
 let art;const load=()=>art||=new Promise((ok,no)=>{const e=document.createElement('script');e.src='bai-viet.js';e.onload=()=>ok(window.BAI_VIET);e.onerror=()=>{art=null;no()};document.head.append(e)});
 const rf=t=>esc(t).replace(/\[([A-Z]+\d*(?:, ?[A-Z]+\d+)*)\]/g,(m,a)=>a.split(/, ?/).map(k=>`<button class="rf" type="button" data-r="${k}">[${k}]</button>`).join(' '));
 function show(A,s,b){let pg=0;const pm=p=>p!=pg?(pg=p,`<span class="tg0">Trang ${p}</span>`):'';
  const c=CAU[s.ch],i=S.indexOf(s);
- let h=`<p class="cau">${c[0]?c[0]+'. ':''}${c[1]}</p><h1>${s.n?s.n+'. ':''}${esc(s.title)}</h1>`;
+ let h=`<p class="cau">${c[0]}</p><h1>${s.n?s.n+'. ':''}${esc(s.title)}</h1>`;
  if(s.id=='tai-lieu')h+='<div class="refs">'+Object.entries(A.refs).map(([k,r])=>`<p><b>[${k}]</b> ${esc(r.t)} ${/^https:/.test(r.u)?`<a href="${esc(r.u)}" target="_blank" rel="noopener">Mở nguồn</a>`:''}</p>`).join('')+'</div>';
  else A.secs[s.id].forEach((k,n)=>{const id=`id="${s.id}--${n}"`;h+=pm(k.p);
   if(k.t=='h3')h+=`<h2 ${id}>${esc(k.x)}</h2>`;else if(k.t=='p')h+=`<p ${id}>${rf(k.x)}</p>`;else if(k.t=='q')h+=`<p class="q">${esc(k.x)}</p>`;
@@ -26,7 +26,7 @@ function show(A,s,b){let pg=0;const pm=p=>p!=pg?(pg=p,`<span class="tg0">Trang $
   else if(k.t=='medals')h+=`<div class="hc">${hcH}</div>`;
   else if(k.t=='table')h+=`<div class="bg"><table><thead><tr>${k.rows[0].map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${k.rows.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`});
  h+=`<div class="tiep">${S[i-1]?`<a href="#${S[i-1].id}">Mục trước<br>${esc(S[i-1].title)}</a>`:''}${S[i+1]?`<a href="#${S[i+1].id}">Mục sau<br>${esc(S[i+1].title)}</a>`:''}</div>`;
- $('bai').innerHTML=h;$('vt').textContent=(c[0]?c[0]+' · ':'')+(s.n?s.n+'. ':'')+s.title;
+ $('bai').innerHTML=h;$('vt').textContent=(s.n?s.n+'. ':'')+s.title;
  for(const a of $('ml').querySelectorAll('a')){const on=a.hash=='#'+s.id;a.classList.toggle('on',on);if(on)$('ml').scrollTop=a.offsetTop-160}
  const e=b!=null&&$(`${s.id}--${b}`);if(e){e.classList.add('nhay');e.scrollIntoView({block:'center',behavior:'instant'})}else scrollTo({top:0,behavior:'instant'})}
 async function route(){const [id,b]=(location.hash.slice(1)||'trang-chu').split('--'),s=by[id];$('ml').classList.remove('mo');

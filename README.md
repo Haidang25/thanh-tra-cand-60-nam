@@ -6,5 +6,5 @@ Web tĩnh, không cần cài đặt: mở `index.html` hoặc bật GitHub Pages
 
 - `bai-viet.js`: toàn văn bài viết
 - `hoi-dap.js`: câu hỏi soạn sẵn
-- `hoat-canh.js`: trình chiếu giới thiệu
+- `hoat-canh.js`: trình chiếu lực lượng, lời giới thiệu và hiệu ứng nhóm tác giả
 - `cau-hinh.js`: chỗ điền video
