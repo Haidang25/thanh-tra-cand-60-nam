@@ -11,8 +11,9 @@ Web tĩnh, không cần cài đặt: mở `index.html` hoặc bật GitHub Pages
 
 ## Các trang riêng
 
-- `san-pham.html`: sách lật 201 trang (`san-pham.js`, ảnh trong `sach/`, thư viện `page-flip.js` giấy phép MIT). Mở thẳng một trang bằng `san-pham.html#tr-45`. Ảnh trang 200 đã che số điện thoại.
+- `san-pham.html`: sách ngang 201 trang (`san-pham.js`), dàn từ `bai-viet.js` và `danh-muc.js`, giữ số trang bản in. Mở thẳng một trang bằng `san-pham.html#tr-45`. Ảnh bản in nằm trong `sach/`; trang 200 đã che số điện thoại.
+- `gop-y.html`: form góp ý; nơi nhận khai báo ở `gopY` trong `cau-hinh.js`.
 - `trac-nghiem.html`: thi trắc nghiệm (`thi.js`); câu hỏi trong `trac-nghiem.js`, phương án đầu tiên là đáp án đúng.
 - `tac-gia.html`: nhóm tác giả (`tac-gia.js`, lời giới thiệu trong `hoat-canh.js`).
-- `chung.js`: menu "Thêm" trên điện thoại. `img/thumbnail.jpg`: ảnh hiện khi chia sẻ liên kết.
-- Khi sửa css/js, tăng số `?v=` trong cả bốn tệp html.
+- `chung.js`: menu "Thêm" trên điện thoại và nút nhạc (danh sách `nhac` trong `cau-hinh.js`). `img/thumbnail.jpg`: ảnh hiện khi chia sẻ liên kết.
+- Khi sửa css/js, tăng số `?v=` trong tất cả các tệp html.
