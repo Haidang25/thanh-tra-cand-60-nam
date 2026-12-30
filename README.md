@@ -15,7 +15,7 @@ Web tĩnh, không cần cài đặt: mở `index.html` hoặc bật GitHub Pages
 - `gop-y.html`: form góp ý; nơi nhận khai báo ở `gopY` trong `cau-hinh.js`.
 - `trac-nghiem.html`: thi trắc nghiệm (`thi.js`); câu hỏi trong `trac-nghiem.js`, phương án đầu tiên là đáp án đúng.
 - `tac-gia.html`: nhóm tác giả (`tac-gia.js`, lời giới thiệu trong `hoat-canh.js`).
-- `chung.js`: menu "Thêm" trên điện thoại và nút nhạc (danh sách `nhac` trong `cau-hinh.js`). `img/thumbnail.jpg`: ảnh hiện khi chia sẻ liên kết.
+- `chung.js`: menu "Thêm" trên điện thoại và nút nhạc (`nhacNen` trong `cau-hinh.js`). `img/thumbnail.jpg`: ảnh hiện khi chia sẻ liên kết.
 - Khi sửa css/js, tăng số `?v=` trong tất cả các tệp html.
 
 ## Nhạc nền, bảng xếp hạng và góp ý
