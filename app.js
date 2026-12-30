@@ -14,17 +14,16 @@ new IntersectionObserver(e=>$('top').classList.toggle('an-logo',e.at(-1).isInter
 $('hc').innerHTML=hcH;
 for(const v of document.querySelectorAll('.video')){const id=(window.CAU_HINH||{})[v.dataset.v];if(!id)continue;v.hidden=false;v.classList.remove('san');
  v.innerHTML=/\.(mp4|webm)$/i.test(id)?`<video controls preload="metadata" src="${esc(id)}"></video>`:`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="Video giới thiệu" allowfullscreen loading="lazy"></iframe>`}
-const S=MUC_LUC,by=Object.fromEntries(S.map(s=>[s.id,s]));
-const li=s=>`<li><a href="#${s.id}"><i>${s.n||''}</i><span>${esc(s.title)}</span><small>tr. ${s.p}</small></a></li>`;
+const S=MUC_LUC.filter(s=>!/mo-dau/.test(s.id)),by=Object.fromEntries(S.map(s=>[s.id,s]));
+const li=s=>`<li><a href="#${s.id}"><i>${s.n||''}</i><span>${esc(s.title)}</span></a></li>`;
 $('ba').innerHTML=['c1','c2','c3'].map(c=>`<section><header><img src="img/${CAU[c][1]}.webp" alt="" loading="lazy"><div><h3>${CAU[c][0]}</h3></div></header><ol>${S.filter(s=>s.ch==c).map(li).join('')}</ol></section>`).join('');
 $('ml').innerHTML=Object.keys(CAU).map(c=>`<b>${CAU[c][0]}</b>${S.filter(s=>s.ch==c).map(s=>`<a href="#${s.id}">${s.n?s.n+'. ':''}${esc(s.title)}</a>`).join('')}`).join('');
 let art;const load=()=>art||=new Promise((ok,no)=>{const e=document.createElement('script');e.src='bai-viet.js';e.onload=()=>ok(window.BAI_VIET);e.onerror=()=>{art=null;no()};document.head.append(e)});
 const rf=t=>esc(t).replace(/\[([A-Z]+\d*(?:, ?[A-Z]+\d+)*)\]/g,(m,a)=>a.split(/, ?/).map(k=>`<button class="rf" type="button" data-r="${k}">[${k}]</button>`).join(' '));
-function show(A,s,b){let pg=0;const pm=p=>p!=pg?(pg=p,`<span class="tg0">Trang ${p}</span>`):'';
- const c=CAU[s.ch],i=S.indexOf(s);
+function show(A,s,b){const c=CAU[s.ch],i=S.indexOf(s);
  let h=`<p class="cau">${c[0]}</p><h1>${s.n?s.n+'. ':''}${esc(s.title)}</h1>`;
  if(s.id=='tai-lieu')h+='<div class="refs">'+Object.entries(A.refs).map(([k,r])=>`<p><b>[${k}]</b> ${esc(r.t)} ${/^https:/.test(r.u)?`<a href="${esc(r.u)}" target="_blank" rel="noopener">Mở nguồn</a>`:''}</p>`).join('')+'</div>';
- else A.secs[s.id].forEach((k,n)=>{const id=`id="${s.id}--${n}"`;h+=pm(k.p);
+ else A.secs[s.id].forEach((k,n)=>{const id=`id="${s.id}--${n}"`;
   if(k.t=='h3')h+=`<h2 ${id}>${esc(k.x)}</h2>`;else if(k.t=='p')h+=`<p ${id}>${rf(k.x)}</p>`;else if(k.t=='q')h+=`<p class="q">${esc(k.x)}</p>`;
   else if(k.t=='fig')h+=`<figure>${k.i.map(f=>`<div><img loading="lazy" src="img/f${f.o}.webp" alt=""><figcaption>${rf(f.c)}</figcaption></div>`).join('')}</figure>`;
   else if(k.t=='medals')h+=`<div class="hc">${hcH}</div>`;
@@ -33,7 +32,7 @@ function show(A,s,b){let pg=0;const pm=p=>p!=pg?(pg=p,`<span class="tg0">Trang $
  $('bai').innerHTML=h;$('vt').textContent=(s.n?s.n+'. ':'')+s.title;
  for(const a of $('ml').querySelectorAll('a')){const on=a.hash=='#'+s.id;a.classList.toggle('on',on);if(on)$('ml').scrollTop=a.offsetTop-160}
  const e=b!=null&&$(`${s.id}--${b}`);if(e){e.classList.add('nhay');e.scrollIntoView({block:'center',behavior:'instant'})}else scrollTo({top:0,behavior:'instant'})}
-async function route(){const [id,b]=(location.hash.slice(1)||'trang-chu').split('--'),s=by[id];$('ml').classList.remove('mo');
+async function route(){const [id,b]=(location.hash.slice(1)||'trang-chu').replace(/^(c\d)-mo-dau.*/,'$1-1').split('--'),s=by[id];$('ml').classList.remove('mo');
  $('home').hidden=!!s;$('doc').hidden=!s;
  for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',!a.pathname.endsWith('.html')&&a.hash==(s?'#doc-bai':'#'+id));
  if(s){$('bai').innerHTML='<p>Đang tải nội dung…</p>';try{show(await load(),s,b)}catch{$('bai').innerHTML='<p>Không tải được nội dung. Kiểm tra kết nối mạng rồi mở lại mục này.</p>'}}

@@ -17,3 +17,8 @@ Web tĩnh, không cần cài đặt: mở `index.html` hoặc bật GitHub Pages
 - `tac-gia.html`: nhóm tác giả (`tac-gia.js`, lời giới thiệu trong `hoat-canh.js`).
 - `chung.js`: menu "Thêm" trên điện thoại và nút nhạc (danh sách `nhac` trong `cau-hinh.js`). `img/thumbnail.jpg`: ảnh hiện khi chia sẻ liên kết.
 - Khi sửa css/js, tăng số `?v=` trong tất cả các tệp html.
+
+## Nhạc nền, bảng xếp hạng và góp ý
+
+- `nhac.mp3`: nhạc nền hòa tấu soạn riêng cho website, dựng bằng bộ tiếng FluidR3 GM (giấy phép MIT). Muốn đổi bài thì thay tệp này.
+- `may-chu/`: mã Google Apps Script cho bảng xếp hạng trắc nghiệm và hộp góp ý, cách cài ở `may-chu/HUONG-DAN.md`. Cài xong, điền địa chỉ vào `mayChu` trong `cau-hinh.js`.
