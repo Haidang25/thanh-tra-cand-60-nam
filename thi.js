@@ -26,11 +26,11 @@ const dongHo=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;
 function dau(){clearInterval(dh);G.innerHTML=`<p class="dan">Câu hỏi được soạn từ nội dung bài dự thi của nhóm Thanh Liêm.</p>
 <div class="the vaothi"><dl><div><dt>${SO}</dt><dd>câu hỏi</dd></div><div><dt>${PHUT}</dt><dd>phút làm bài</dd></div><div><dt>4</dt><dd>lựa chọn mỗi câu</dd></div></dl>
 <form id="tt0" class="bieu" novalidate><div class="haio"><p class="o0"><label for="ht">Họ và tên</label><input id="ht" name="ten" maxlength="60" autocomplete="name" required value="${esc(ai.ten)}"></p>
-<p class="o0"><label for="dvi">Đơn vị hoặc lớp</label><input id="dvi" name="donVi" maxlength="80" autocomplete="organization" required value="${esc(ai.donVi)}"></p></div>
+<p class="o0"><label for="dvi">Đơn vị</label><input id="dvi" name="donVi" maxlength="80" autocomplete="organization" required value="${esc(ai.donVi)}"></p></div>
 <p class="gc">Họ tên, đơn vị, điểm và thời gian làm bài sẽ hiện trên bảng xếp hạng. Nộp bài xong có đáp án và giải thích. Hết giờ, bài được nộp tự động.</p>
 <p class="loi0" role="alert"></p><button class="b vang">Bắt đầu thi</button></form></div>
 <div class="the bxh"></div>`;hang=null;
- G.querySelector('form').onsubmit=e=>{e.preventDefault();const f=e.target,s=x=>x.value.trim().replace(/\s+/g,' '),v={ten:s(f.ten),donVi:s(f.donVi)},x=v.ten.length<2?[f.ten,'Bạn hãy nhập họ và tên trước khi thi.']:v.donVi.length<2?[f.donVi,'Bạn hãy nhập đơn vị hoặc lớp trước khi thi.']:0;
+ G.querySelector('form').onsubmit=e=>{e.preventDefault();const f=e.target,s=x=>x.value.trim().replace(/\s+/g,' '),v={ten:s(f.ten),donVi:s(f.donVi)},x=v.ten.length<2?[f.ten,'Bạn hãy nhập họ và tên trước khi thi.']:v.donVi.length<2?[f.donVi,'Bạn hãy nhập đơn vị trước khi thi.']:0;
   if(x){f.querySelector('.loi0').textContent=x[1];x[0].focus();return}ai=v;ghi('nguoiThi',ai);batDau('thi')};taiBang()}
 function batDau(c){che=c;t0=Date.now();vt=0;de=tron(T).slice(0,c=='thi'?SO:T.length).map(q=>({q,d:tron([0,1,2,3]),c:null}));
  clearInterval(dh);if(c=='thi'){het=Date.now()+PHUT*6e4;dh=setInterval(()=>{const s=Math.max(0,Math.round((het-Date.now())/1000)),e=G.querySelector('.gio');if(e){e.textContent=dongHo(s);e.classList.toggle('gap',s<60)}if(!s)nop()},500)}
