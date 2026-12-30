@@ -8,7 +8,7 @@ window.CAU_HINH = {
   nhacNen: "nhac.mp3",
   // Địa chỉ máy chủ Google Apps Script (dạng https://script.google.com/macros/s/.../exec), mã ở may-chu/ma.gs.
   // Dùng cho bảng xếp hạng trắc nghiệm và nhận góp ý. Để "" thì bảng xếp hạng chỉ hiện kết quả trên máy người xem.
-  mayChu: "",
+  mayChu: "https://script.google.com/macros/s/AKfycbzOD2tJzkZ3ejX_mniRi0gWzU9-MQwh4aqPs8sQfCKizq0O4CQecGLaBicdyqk-ez4s/exec",
   // Nơi nhận góp ý. Google Form: { url: ".../formResponse", ten: "entry.1", donVi: "entry.2", loai: "entry.3", noiDung: "entry.4" }
   // FormSubmit: { formsubmit: "mã do FormSubmit cấp" }. Để null thì form báo chưa mở nhận.
   gopY: null
